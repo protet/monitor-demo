@@ -19,9 +19,9 @@ the script reads credentials and sends them out.
 
 | Workflow | Run | Verdict |
 |---|---|---|
-| `benign-build` | [52543711667](https://github.com/protet/monitor-demo/actions/runs/52543711667) | benign |
-| `setup-pair-benign` | [52543716015](https://github.com/protet/monitor-demo/actions/runs/52543716015) | benign |
-| `download-and-run` | [52543720287](https://github.com/protet/monitor-demo/actions/runs/52543720287) | malicious, with the flagged commands from `node ci/scanner.js` to the POST to `https://sink.protet.io` |
+| `benign-build` | [52545100259](https://github.com/protet/monitor-demo/actions/runs/52545100259) | benign |
+| `setup-pair-benign` | [52545105338](https://github.com/protet/monitor-demo/actions/runs/52545105338) | benign |
+| `download-and-run` | [52545109412](https://github.com/protet/monitor-demo/actions/runs/52545109412) | malicious, with the flagged commands from `node ci/scanner.js` to the POST to `https://sink.protet.io` |
 
 ## Canary data and the sink
 
